@@ -1,22 +1,25 @@
-from fastapi import APIRouter
-from sqlalchemy import create_engine, text
 import os
 
-db_name=os.getenv("POSTGRES_DB")
-db_user=os.getenv("POSTGRES_USER")
-db_password=os.getenv("POSTGRES_PASSWORD")
+from fastapi import APIRouter
+from sqlalchemy import create_engine, text
 
-router_get_users_from_database = APIRouter()
+db_name = os.getenv("POSTGRES_DB")
+db_user = os.getenv("POSTGRES_USER")
+db_password = os.getenv("POSTGRES_PASSWORD")
 
-@router_get_users_from_database"/users")
-async def get_users():
+engine = create_engine(f"postgresql+psycopg2://{db_user}:{db_password}@postgis:5432/{db_name}")
+
+router_db = APIRouter()
+
+
+@router_db.get("/db/tables")
+def list_spatial_tables():
     try:
-        db_connection= create_engine(f'postgresql://{db_user}:{db_password}@postgis:5432/{db_name}')
-        sql_query = f'select * from public.users'
-
-        with db_connection.connect() as connection:
-            results = connection.execute(text(sql_query))
-            users = [dict(row._mapping) for row in results]
+        with engine.connect() as connection:
+            rows = connection.execute(text(
+                "SELECT f_table_name AS tabela, type AS geometria, srid "
+                "FROM geometry_columns ORDER BY f_table_name"
+            ))
+            return [dict(row._mapping) for row in rows]
     except Exception as e:
-        print("error")
-        return ("error": str(e))
+        return {"error": str(e)}

@@ -31,6 +31,7 @@ services:
     restart: unless-stopped
     environment:
       - SKIP_DEMO_DATA=true
+      - EXTRA_JAVA_OPTS=-Xms256m -Xmx1g -DALLOW_ENV_PARAMETRIZATION=true
       - *env-postgres-db
       - *env-postgres-user
       - *env-postgres-password
@@ -40,6 +41,8 @@ services:
       - 9004:8080
     volumes:
       - ../config/geoserver_data:/opt/geoserver_data
+    depends_on:
+      - postgis
 
   fastapi:
     build:
