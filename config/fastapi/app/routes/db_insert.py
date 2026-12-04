@@ -1,5 +1,6 @@
 import os
-
+from sqlite3.dbapi2 import paramstyle
+from pydantic import BaseModel
 from fastapi import APIRouter
 from sqlalchemy import create_engine, text
 
@@ -17,9 +18,16 @@ router_insert = APIRouter()
 async def insert_user():
     try:
 
+        params = {
+            'name': user.name,
+            'posts': user_posts,
+            'locatiom': user.location
+
+        }
+
         sql_query = text ('''
                         INSERT INTO users (name,posts, location)
-                        VALUES ('John Doe,12,Warszawa');
+                        VALUES (:name, :posts, :location);
                         ''')
 
 
