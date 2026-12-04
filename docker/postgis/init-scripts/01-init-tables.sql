@@ -8,4 +8,4 @@ create table users
     posts    integer,
     location text
 );
- 
+
