@@ -1,42 +1,40 @@
-import os
-from sqlite3.dbapi2 import paramstyle
-from pydantic import BaseModel
 from fastapi import APIRouter
 from sqlalchemy import create_engine, text
+from pydantic import BaseModel
 
-db_name = os.getenv("POSTGRES_DB")
-db_user = os.getenv("POSTGRES_USER")
-db_password = os.getenv("POSTGRES_PASSWORD")
-
-db_connection = create_engine(f"postgresql+psycopg2://{db_user}:{db_password}@postgis:5432/{db_name}")
+from app.routes.config import db_connection
 
 router_insert = APIRouter()
 
-router_insert = APIRouter()
+class UserData(BaseModel):
+    name: str
+    posts: int
+    location: str
+
 
 @router_insert.post('/insert_user')
-async def insert_user():
+async def insert_user(user:UserData):
     try:
+
 
         params = {
             'name': user.name,
-            'posts': user_posts,
-            'locatiom': user.location
-
+            'posts': user.posts,
+            'location': user.location,
         }
 
-        sql_query = text ('''
-                        INSERT INTO users (name,posts, location)
-                        VALUES (:name, :posts, :location);
-                        ''')
+        sql_query = text('''
+        INSERT INTO users(name, posts, location )
+        VALUES (:name, :posts, :location);
+        ''')
 
-
-
-        with db_conntection.connect() as connection:
-            result = connection.execute(sql_query)
+        with db_connection.connect() as connection:
+            result = connection.execute(sql_query, params)
             connection.commit()
             print(result)
 
-    except Exception as e:
-        return {"error": str(e)}
 
+    except Exception as e:
+        return {'error': str(e)}
+
+    return {'message':'To jest OK'}
