@@ -1,6 +1,25 @@
 .app {
   background-color: $background-color;
   color: $secondary-color;
+  height: 100vh;
 
-  @include flex-center
+  @include flex-center;
+
+  @include respond(xs) {
+    .home {
+      margin: 20px;
+      packing: 50px
+    }
+    //background-color: $secondary-color
+    @include repsond(nd)
+  }
+  @include respond(lg) {
+    //backround-color: red;
+    .home__title {
+      //color:blue;
+      font-size:48px;
+      font-weight: bold;
+    }
+  }
+
 }

@@ -4,3 +4,19 @@
   align-items: center;
 
 }
+
+
+// meida query screen shortcut
+$breakpoint:768px;
+@mixin respond($brakpoint) {
+  @if $breakpoint == nd {
+    @media (min-width: $breakpoint){
+      @content
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: $breakpoint){
+      @content
+    }
+  }
+}
+
