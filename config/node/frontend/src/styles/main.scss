@@ -1,0 +1,6 @@
+.app {
+  background-color: $background-color;
+  color: $secondary-color;
+
+  @include flex-center
+}
