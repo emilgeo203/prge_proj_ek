@@ -1,17 +1,11 @@
 import {RouterProvider} from "react-router-dom";
-import Home from "./pages/Home";
-import About from "./pages/About";
+import routes from "./routes/router";
 import './App.css';
 
 
 function App() {
     return (<div className="App">
-            {/*<RouterProvider router={router}/>*/}
-
-            <Home/>
-            <About/>
-
-
+            <RouterProvider router={routes}/>
         </div>);
 }
 
