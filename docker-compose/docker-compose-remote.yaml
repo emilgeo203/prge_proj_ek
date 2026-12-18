@@ -2,17 +2,19 @@ x-environment:
   - &env-postgres-db POSTGRES_DB=${POSTGRES_DB}
   - &env-postgres-user POSTGRES_USER=${POSTGRES_USER}
   - &env-postgres-password POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-  - &env-postgres-port POSTGRES_PORT=${POSTGRES_PORT}
-  - &env-geoserver-admin-user GEOSERVER_ADMIN_USER=${GEOSERVER_ADMIN_USER}
-  - &env-geoserver-admin-password GEOSERVER_ADMIN_PASSWORD=${GEOSERVER_ADMIN_PASSWORD}
+  - &env-postgres-host POSTGRES_HOST=postgis
+  - &env-postgres-port-internal POSTGRES_PORT=5432
+  - &env-geoserver-user GEOSERVER_ADMIN_USER=${GEOSERVER_ADMIN_USER}
+  - &env-geoserver-password GEOSERVER_ADMIN_PASSWORD=${GEOSERVER_ADMIN_PASSWORD}
 
 services:
   postgis:
     build:
       context: ..
       dockerfile: docker/postgis/Dockerfile
-    image: 'postgis_prge'
+    image: 'postgis_prge:${ENV_NAME}'
     container_name: 'postgis_prge_${ENV_NAME}'
+    restart: unless-stopped
     environment:
       - *env-postgres-db
       - *env-postgres-user
@@ -26,35 +28,43 @@ services:
     build:
       context: ..
       dockerfile: docker/geoserver/Dockerfile
-    image: 'geoserver_prge'
+    image: 'geoserver_prge:${ENV_NAME}'
     container_name: 'geoserver_prge_${ENV_NAME}'
+    restart: unless-stopped
     environment:
       - SKIP_DEMO_DATA=true
       - *env-postgres-db
       - *env-postgres-user
       - *env-postgres-password
+      - *env-postgres-host
+      - *env-postgres-port-internal
       - *env-geoserver-user
       - *env-geoserver-password
     ports:
       - '${GEOSERVER_PORT}:8080'
     volumes:
       - geoserver_data:/opt/geoserver_data
+    depends_on:
+      - postgis
 
   fastapi:
     build:
       context: ..
       dockerfile: docker/fastapi/Dockerfile
-    image: fastapi_prge
-    container_name: fastapi_prge_${ENV_NAME}
+    image: 'fastapi_prge:${ENV_NAME}'
+    container_name: 'fastapi_prge_${ENV_NAME}'
+    restart: unless-stopped
     environment:
       - *env-postgres-db
       - *env-postgres-user
       - *env-postgres-password
-      - *env-postgres-port
+      - *env-postgres-host
+      - *env-postgres-port-internal
     ports:
-      - ${FASTAPI_PORT}:10000
+      - '${FASTAPI_PORT}:10000'
+    depends_on:
+      - postgis
 
 volumes:
   postgis-data:
   geoserver_data:
-

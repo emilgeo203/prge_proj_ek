@@ -2,6 +2,8 @@ x-environment:
   - &env-postgres-db POSTGRES_DB=${POSTGRES_DB}
   - &env-postgres-user POSTGRES_USER=${POSTGRES_USER}
   - &env-postgres-password POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+  - &env-postgres-host POSTGRES_HOST=postgis
+  - &env-postgres-port-internal POSTGRES_PORT=5432
   - &env-geoserver-user GEOSERVER_ADMIN_USER=${GEOSERVER_ADMIN_USER}
   - &env-geoserver-password GEOSERVER_ADMIN_PASSWORD=${GEOSERVER_ADMIN_PASSWORD}
 
@@ -18,7 +20,7 @@ services:
       - *env-postgres-user
       - *env-postgres-password
     ports:
-      - 5444:5432
+      - '${POSTGRES_PORT:-5444}:5432'
     volumes:
       - postgis-data:/var/lib/postgresql/data
 
@@ -34,12 +36,16 @@ services:
       - *env-postgres-db
       - *env-postgres-user
       - *env-postgres-password
+      - *env-postgres-host
+      - *env-postgres-port-internal
       - *env-geoserver-user
       - *env-geoserver-password
     ports:
-      - 9004:8080
+      - '${GEOSERVER_PORT:-9004}:8080'
     volumes:
       - ../config/geoserver_data:/opt/geoserver_data
+    depends_on:
+      - postgis
 
   fastapi:
     build:
@@ -52,8 +58,10 @@ services:
       - *env-postgres-db
       - *env-postgres-user
       - *env-postgres-password
+      - *env-postgres-host
+      - *env-postgres-port-internal
     ports:
-      - 10004:10000
+      - '${FASTAPI_PORT:-10004}:10000'
     depends_on:
       - postgis
 

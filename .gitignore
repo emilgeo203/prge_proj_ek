@@ -218,3 +218,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+node_modules/
+data/
+.idea/
+.runner
+
+# GeoServer - sekrety
+config/geoserver_data/security/masterpw/default/passwd
+config/geoserver_data/security/geoserver.jceks
+config/geoserver_data/security/usergroup/default/users.xml
