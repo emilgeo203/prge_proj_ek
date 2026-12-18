@@ -1,5 +1,5 @@
 import {RouterProvider} from "react-router-dom";
-import routes from "./routes/router";
+import routes from "./routes/Router";
 import './App.css';
 
 

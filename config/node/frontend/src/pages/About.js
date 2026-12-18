@@ -1,8 +1,9 @@
+import React from 'react';
+
 function About() {
     return (
         <div>
-            <h1>About</h1>
-            <p>Infrastruktura danych przestrzennych: PostGIS, GeoServer, FastAPI, React</p>
+            TO JEST STRONA O PROJEKCIE
         </div>
     );
 }

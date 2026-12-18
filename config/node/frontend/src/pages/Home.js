@@ -1,25 +1,27 @@
 import React from 'react';
-import {Button, Typography} from '@mui/material';
-import {Link} from 'react-router-dom';
+import {Button, Typography} from '@mui/material'
+import {Link} from 'react-router-dom'
+import './Home.css'
 
-
-function Home() {
+function Home(){
     return (
         <div className="home">
-            <h1 className="home__title">GEOPORTAL</h1>
+            <h1 className='home__title'>GEOPORTAL</h1>
             <Typography className='home__subtitle'>
                 Geoportal tematyczny poświęcony danym przestrzennym
             </Typography>
-
-
             <Button
-                component={Link}
+                className='home__button'
+                component ={Link}
                 to="/services"
-            >Wejdź</Button>
-
+                variant='contained'
+                size = 'large'
+            >
+                START
+            </Button>
 
         </div>
-    );
+    )
 }
 
 export default Home;

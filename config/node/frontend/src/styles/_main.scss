@@ -1,0 +1,55 @@
+.app {
+  background-color: $background-color;
+  color: $secondary-color;
+  height: 100vh;
+
+
+  .home_button {
+    margin-top: 20px;
+  }
+  @include flex-center;
+
+  @include respond(xs) {
+    .home{
+      margin: 20px;
+      padding: 50px;
+    }
+  }
+
+  @include respond(md) {
+    background-color: $secondary-color
+  }
+
+  @include respond(lg) {
+    background-color: red;
+    .home__title{
+      color:blue;
+      font-size: 32px;
+      font-weight: bold;
+    }
+  }
+
+}
+
+.mapComponent {
+  width: 100%;
+  height: 100%;
+}
+
+.services__buttons{
+  display: flex;
+  justify-content: center;
+  align-items:center;
+  flex-direction: column;
+
+}
+
+.service_button{
+  margin: 10px;
+  width: 200px;
+  height: 50px;
+}
+
+.listOfItems__listbox{
+
+}
