@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import OutlinedCard from '../components/UserCard.js';
+import OutlinedCard from '../components/UserCard.j s';
 import TextField from '@mui/material/TextField'
 
 function ListOfItems(props) {
