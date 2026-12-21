@@ -33,6 +33,7 @@ services:
     restart: unless-stopped
     environment:
       - SKIP_DEMO_DATA=true
+      - CORS_ENABLED=true
       - *env-postgres-db
       - *env-postgres-user
       - *env-postgres-password
